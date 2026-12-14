@@ -97,8 +97,8 @@ header .btn{min-height:44px;padding:0 18px;font-size:15px}
 .cities span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
 footer{border-top:1px solid var(--line);color:var(--mute);padding:28px max(5vw,16px) 100px;font-size:14px;text-align:center}
 footer a{color:var(--ink);text-decoration:underline}
-.promo{display:block;background:var(--acc);color:#111;text-align:center;padding:9px 16px;font-size:15px}
-.promo b{font-weight:800;text-transform:uppercase}
+.promo{display:block;white-space:nowrap;background:var(--acc);color:#111;text-align:center;padding:9px 16px;font-size:15px}
+.promo b{font-weight:800}
 .promo u{font-weight:700}
 .deal{display:flex;gap:14px;align-items:center;border:1px dashed var(--acc);background:rgb(248 184 58/.08);border-radius:14px;padding:14px 16px;margin-bottom:26px;max-width:520px}
 .dtag{background:var(--acc);color:#111;font:800 14px Barlow,sans-serif;text-transform:uppercase;border-radius:8px;padding:8px 10px;flex:none}
@@ -186,6 +186,20 @@ footer{text-align:center}
 .fsoc a:hover{border-color:var(--acc);color:var(--acc)!important}
 .fsoc svg{width:20px;height:20px}
 .fhandle{color:var(--mute);font-size:14px;margin-left:4px}
+@media(max-width:900px){
+ .hero .wrap{display:flex;flex-direction:column;gap:18px}
+ .hl{display:contents}
+ .hl h1{order:1;margin:0;font-size:clamp(32px,9vw,44px);text-align:center}
+ .hvw{order:2;width:100%}
+ .hl>*:not(h1){order:4}
+ .hl>.ctas{order:3}
+ .hv{height:auto;width:100%;max-height:none;aspect-ratio:4/5}
+ .hero .ctas{justify-content:center}
+ .hero{padding-top:20px}
+}
+.promo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+.pt{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+#cd{background:#111;color:var(--acc);border-radius:6px;padding:3px 9px;font:800 16px Barlow,sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -197,7 +211,7 @@ footer{text-align:center}
   <symbol id="mt" viewBox="0 0 120 60"><circle cx="24" cy="44" r="13" fill="none" stroke="#c9b27a" stroke-width="5"/><circle cx="96" cy="44" r="13" fill="none" stroke="#c9b27a" stroke-width="5"/><path d="M24 44l22-18h26l10 18M58 26l-6-12h14M82 44l-8-24 14-4" fill="none" stroke="#c9b27a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<a class="promo" data-msg="Olá! Vim pelo site da TechSat e quero aproveitar a mega promoção de instalação grátis. SITE01" href="#"><b>Mega promoção:</b> instalação grátis, você paga só a primeira mensalidade. <u>Garanta a sua</u></a>
+<a class="promo" data-msg="Olá! Vim pelo site da TechSat e quero aproveitar a mega promoção de instalação grátis. SITE01" href="#"><span class="pt"><span id="cdl"><b>Instalação grátis</b> garantida por</span> <strong id="cd">48:00:00</strong></span></a>
 
 <header>
   <div class="wrap">
@@ -210,21 +224,19 @@ footer{text-align:center}
 <main>
 <section class="hero band" id="inicio">
   <div class="wrap">
-    <div>
+    <div class="hl">
       <h1>Proteja seu veículo 24 horas por dia</h1>
       <ul class="list">
         <li>Localização em tempo real pelo aplicativo</li>
         <li>Bloqueio remoto com um toque</li>
         <li>Equipe própria de busca e recuperação 24 horas</li>
       </ul>
-      <div class="cd" aria-live="off"><span id="cdl">Sua instalação grátis fica garantida por</span><div id="cd"></div></div>
-      <div class="deal"><div class="dtag">Oferta</div><div><b>Mega promoção de instalação grátis</b><span>Você não paga a instalação: paga só a primeira mensalidade no ato, a partir de <strong>R$ 54,90</strong>.</span></div></div>
       <div class="ctas">
         <a class="btn" data-msg="Olá! Vim pelo site da TechSat e quero a instalação grátis. SITE01" href="#"><svg><use href="#wa"/></svg>Quero instalar grátis</a>
         <a class="btn dark" href="#planos">Ver os planos</a>
       </div>
     </div>
-    <div>
+    <div class="hvw">
       <div class="vid tall hv">
         <video id="hv" src="moto.mp4" poster="poster.jpg" playsinline controls preload="metadata"></video>
       </div>
@@ -370,8 +382,7 @@ let ini=Date.now();
 try{const v=+localStorage.getItem('ts_ini');if(v)ini=v;else localStorage.setItem('ts_ini',ini)}catch(e){}
 const RES=Math.min(ini+48*36e5,FIM);
 const cd=document.getElementById('cd'),lab=document.getElementById('cdl');
-const tick=()=>{const now=Date.now();let alvo=RES,txt='Sua instalação grátis fica garantida por';if(now>=RES){alvo=FIM;txt='A mega promoção acaba em'}
-lab.textContent=txt;let d=Math.max(0,alvo-now);const u=d>=49*36e5?[[Math.floor(d/864e5),'dias'],[Math.floor(d/36e5)%24,'horas'],[Math.floor(d/6e4)%60,'min'],[Math.floor(d/1e3)%60,'seg']]:[[Math.floor(d/36e5),'horas'],[Math.floor(d/6e4)%60,'min'],[Math.floor(d/1e3)%60,'seg']];cd.innerHTML=u.map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`).join('')};
+const tick=()=>{const now=Date.now();let alvo=RES;lab.innerHTML='<b>Instalação grátis</b> garantida por';if(now>=RES){alvo=FIM;lab.innerHTML='<b>Instalação grátis</b> termina em'}let d=Math.max(0,alvo-now);const h=Math.floor(d/36e5),m=Math.floor(d/6e4)%60,sg=Math.floor(d/1e3)%60;const p=x=>String(x).padStart(2,'0');cd.textContent=(h>=48?Math.floor(h/24)+'d '+p(h%24):p(h))+':'+p(m)+':'+p(sg)};
 tick();const cdt=setInterval(tick,1000);
 
 const reel=[['rec1','Recuperação real da equipe TechSat'],['rec2','Recuperação real da equipe TechSat'],['rec3','Recuperação real com apoio policial'],['explica','Conheça a TechSat']];
