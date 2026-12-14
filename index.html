@@ -189,11 +189,12 @@ footer{text-align:center}
 @media(max-width:900px){
  .hero .wrap{display:flex;flex-direction:column;gap:18px}
  .hl{display:contents}
- .hl h1{order:1;margin:0;font-size:clamp(32px,9vw,44px);text-align:center}
- .hvw{order:2;width:100%}
+ .hl h1{order:2;margin:0;font-size:clamp(32px,9vw,44px);text-align:center}
+ .hvw{order:1;width:100%}
  .hl>*:not(h1){order:4}
  .hl>.ctas{order:3}
- .hv{height:auto;width:100%;max-height:none;aspect-ratio:4/5}
+ .vid.tall.hv{height:auto;width:100%;max-height:none;aspect-ratio:16/11}
+ .hv video{object-position:50% 30%}
  .hero .ctas{justify-content:center}
  .hero{padding-top:20px}
 }
@@ -238,7 +239,7 @@ footer{text-align:center}
     </div>
     <div class="hvw">
       <div class="vid tall hv">
-        <video id="hv" src="moto.mp4" poster="poster.jpg" playsinline controls preload="metadata"></video>
+        <video id="hv" src="moto.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="auto"></video>
       </div>
     </div>
   </div>
