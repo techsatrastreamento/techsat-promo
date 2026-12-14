@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TechSat rastreamento veicular</title>
 <meta name="description" content="Rastreador veicular com equipe própria. Instalação grátis, localização em tempo real, bloqueio pelo app e equipe de busca 24h. Planos a partir de R$ 54,90.">
-<meta name="claude:search" content="Página de vendas escura de uma empresa de rastreamento veicular, feita para receber visitas de anúncios. Tem um vídeo vertical no topo, faixa rolando, benefícios, planos para moto, carro e caminhão, vídeos de recuperações e muitos botões que abrem o WhatsApp. Fundo preto com destaques em amarelo, no estilo landing page.">
+<meta name="claude:search" content="Página de vendas escura de uma empresa de rastreamento veicular, feita para receber visitas de anúncios. Tem um vídeo vertical no topo, faixa rolando, benefícios, planos para moto, carro e caminhão, vídeos de recuperações, contato com mapa da loja e muitos botões que abrem o WhatsApp. Fundo preto com destaques em amarelo, no estilo landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -203,6 +203,20 @@ footer{text-align:center}
 #cd{background:#111;color:var(--acc);border-radius:6px;padding:3px 9px;font:800 16px Barlow,sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
 .obs{font-size:13px;color:var(--mute);margin:10px 0 0}
 @media(max-width:900px){.hl>.obs{order:3;text-align:center;margin-top:-6px}}
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.burger span{width:20px;height:2px;background:var(--ink);border-radius:2px}
+.mnav{display:none}
+.mnav.open{display:flex;flex-direction:column;padding:8px max(5vw,16px) 20px;border-top:1px solid var(--line)}
+.mnav a:not(.btn){font:700 22px Barlow,sans-serif;padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.mnav a:not(.btn):after{content:"→";color:var(--acc)}
+.mnav .btn{margin:18px 0 0!important;width:100%;min-height:52px!important}
+#contato{border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-top:32px}
+.ctc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.ctc .ftag{align-self:flex-start;margin:0}
+.addr{margin:0;color:var(--mute);line-height:1.6}.addr b{color:var(--ink)}
+.map{width:100%;min-height:340px;border:1px solid var(--line);border-radius:18px;filter:grayscale(.3) brightness(.9)}
+@media(max-width:900px){.burger{display:flex}header .btn{margin-left:auto}.ct{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -219,8 +233,13 @@ footer{text-align:center}
 <header>
   <div class="wrap">
     <a class="logo" href="#inicio"><img src="logo.png" alt="TechSat Rastreamento veicular" width="150" height="64"></a>
-    <nav><a href="#inicio">Início</a><a href="#beneficios">Benefícios</a><a href="#planos">Planos</a><a href="#recuperacoes">Recuperações</a></nav>
+    <nav><a href="#inicio">Início</a><a href="#planos">Planos e valores</a><a href="#beneficios">Empresa</a><a href="#contato">Contato</a></nav>
     <a class="btn" data-msg="Olá! Vim pelo site da TechSat e quero proteger meu veículo. SITE01" href="#"><svg><use href="#wa"/></svg><span>Chamar no WhatsApp</span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#inicio">Início</a><a href="#planos">Planos e valores</a><a href="#beneficios">Empresa</a><a href="#contato">Contato</a>
+    <a class="btn zap" data-msg="Olá! Vim pelo site da TechSat e quero proteger meu veículo. SITE01" href="#"><svg><use href="#wa"/></svg>Falar no WhatsApp</a>
   </div>
 </header>
 
@@ -295,6 +314,23 @@ footer{text-align:center}
       <p>“Atendimento rápido, suporte de excelência. Graças a Deus e à TechSat Rastreamento tive meu veículo recuperado em questão de minutos.”</p>
       <cite>Cliente TechSat, avaliação no Google</cite>
     </blockquote>
+  </div>
+</section>
+
+<section class="band" id="contato">
+  <div class="wrap">
+    <div class="c"><h2>Fale com a TechSat</h2><p class="sub">Atendimento pelo WhatsApp ou visite a nossa loja em Imperatriz.</p></div>
+    <div class="ct">
+      <div class="ctc">
+        <span class="ftag">Atendimento</span>
+        <a class="btn zap" data-msg="Olá! Vim pelo site da TechSat e quero falar com um consultor. SITE01" href="#"><svg><use href="#wa"/></svg>WhatsApp (99) 99208-1150</a>
+        <a class="btn dark" href="tel:+5599992081150">Ligar (99) 99208-1150</a>
+        <span class="ftag" style="margin-top:18px">Nossa loja</span>
+        <p class="addr"><b>Imperatriz, MA</b><br>Zulmira Logrado, 25, Vila Madermina<br>CEP 65911-397, atrás do Assaí</p>
+        <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Zulmira+Logrado%2C+25%2C+Vila+Madermina%2C+Imperatriz%2C+MA%2C+65911-397" target="_blank" rel="noopener">Como chegar no Google Maps</a>
+      </div>
+      <iframe class="map" title="Mapa da loja TechSat" loading="lazy" src="https://www.google.com/maps?q=Zulmira+Logrado%2C+25%2C+Vila+Madermina%2C+Imperatriz%2C+MA%2C+65911-397&output=embed"></iframe>
+    </div>
   </div>
 </section>
 
@@ -392,6 +428,9 @@ tick();const cdt=setInterval(tick,1000);
 
 const reel=[['rec1','Recuperação real da equipe TechSat'],['rec2','Recuperação real da equipe TechSat'],['rec3','Recuperação real com apoio policial'],['explica','Conheça a TechSat']];
 document.getElementById('reel').innerHTML=reel.map(([f,t])=>`<figure class="rv"><div class="vid tall"><video src="${f}.mp4" poster="${f}.jpg" controls playsinline preload="none"></video></div><figcaption>${t}</figcaption></figure>`).join('');
+const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
+bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+for(const l of mn.querySelectorAll('a'))l.addEventListener('click',()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded','false')});
 for(const a of document.querySelectorAll('[data-msg]')){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'}
 }
 </script>
