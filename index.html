@@ -621,7 +621,7 @@ document.getElementById('reel').innerHTML=reel.map(([f,t])=>`<figure class="rv">
 const bg=document.getElementById('burger'),mn=document.getElementById('mnav');
 bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
 for(const l of mn.querySelectorAll('a'))l.addEventListener('click',()=>{mn.classList.remove('open');bg.setAttribute('aria-expanded','false')});
-for(const a of document.querySelectorAll('[data-msg]')){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'}
+for(const a of document.querySelectorAll('[data-msg]')){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener';a.addEventListener('click',function(){if(typeof gtag==='function'){gtag('event','whatsapp_click',{event_category:'contato',event_label:(a.dataset.msg||'botao').slice(0,100)});}});}
 }
 </script>
 </body>
