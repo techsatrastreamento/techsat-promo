@@ -435,24 +435,79 @@ header .btn.fat{margin-left:0}
   </div>
 </section>
 
+<style>
+#avaliacoes .gwrap{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;max-width:1180px;margin-inline:auto}
+#avaliacoes .gsum{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:8px}
+#avaliacoes .gexc{font:800 clamp(24px,3vw,34px) Barlow,sans-serif;letter-spacing:.5px;color:var(--ink)}
+#avaliacoes .gsum .gstars{color:var(--acc);font-size:27px;letter-spacing:3px}
+#avaliacoes .gbase{color:var(--mute);font-size:15px}
+#avaliacoes .gbase b{color:var(--ink)}
+.gword{font:700 27px Arial,sans-serif;margin-top:4px;letter-spacing:-1px}
+.gword .b{color:#4285F4}.gword .r{color:#EA4335}.gword .y{color:#FBBC05}.gword .g{color:#34A853}
+.gcar{overflow:hidden;position:relative;padding:10px 2px 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.gtrack{display:flex;gap:16px;width:max-content;animation:gslide 72s linear infinite}
+.gcar:hover .gtrack{animation-play-state:paused}
+@keyframes gslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.gcard{flex:0 0 322px;background:#fff;color:#202124;border-radius:14px;padding:17px 18px 16px;box-shadow:0 12px 30px rgb(0 0 0/.38);display:flex;flex-direction:column;gap:11px;text-align:left}
+.gc-top{display:flex;align-items:center;gap:11px}
+.gc-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px Arial,sans-serif;flex:none}
+.gc-id{flex:1;min-width:0}
+.gc-name{font:600 15px Arial,sans-serif;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-date{font-size:12.5px;color:#70757a}
+.gc-g{width:20px;height:20px;flex:none}
+.gc-stars{display:flex;align-items:center;gap:7px}
+.gc-stars .st{color:#fbbc04;font-size:16px;letter-spacing:1.5px}
+.gc-txt{font:400 14px/1.55 Arial,sans-serif;color:#3c4043}
+.gc-photo{width:100%;height:172px;object-fit:cover;border-radius:10px;border:1px solid #eceff1}
+@media(max-width:760px){#avaliacoes .gwrap{grid-template-columns:minmax(0,1fr);gap:24px}.gcard{flex-basis:82vw;max-width:330px}}
+</style>
 <section class="band" id="avaliacoes">
-  <div class="wrap c" style="margin-bottom:clamp(24px,4vw,40px)">
+  <div class="wrap c" style="margin-bottom:clamp(18px,3vw,30px)">
     <h2>A empresa de rastreamento<br>mais bem avaliada da região</h2>
     <p class="sub">Somos a empresa com o maior número de avaliações no Google, com nota 4,9.</p>
   </div>
-  <div class="wrap gr">
-    <div class="gscore">
-      <strong>4,9</strong>
-      <div class="stars" aria-label="4,9 de 5 estrelas">★★★★★</div>
-      <span>209 avaliações no Google</span>
+  <div class="wrap gwrap">
+    <div class="gsum">
+      <strong class="gexc">EXCELENTE</strong>
+      <div class="gstars" aria-label="4,9 de 5 estrelas">★★★★★</div>
+      <span class="gbase">Com base em <b>212 avaliações</b></span>
+      <div class="gword" aria-label="Google"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span></div>
     </div>
-    <blockquote class="rev">
-      <div class="stars">★★★★★</div>
-      <p>“Atendimento rápido, suporte de excelência. Graças a Deus e à TechSat Rastreamento tive meu veículo recuperado em questão de minutos.”</p>
-      <cite>Cliente TechSat, avaliação no Google</cite>
-    </blockquote>
+    <div class="gcar"><div class="gtrack" id="gtrack"></div></div>
+  </div>
+  <div class="ctas" style="justify-content:center;margin-top:30px">
+    <a class="btn" data-msg="Olá! Vim pelo site da TechSat, vi as avaliações e quero proteger meu veículo. SITE01" href="#"><svg><use href="#wa"/></svg>Quero essa proteção</a>
   </div>
 </section>
+<script>
+{
+const GREVS=[
+ {n:"Anny_glésia Silva",d:"há 9 meses",t:"Atendimento rápido, suporte de excelência. Graças a Deus e ao Techsat Rastreamento tive meu veículo recuperado em questão de minutos.",photo:"review-moto.jpg"},
+ {n:"Claudemir Miranda Alencar",d:"há 5 meses",t:"Já conto com os serviços da Techsat há 3 anos. Minha moto já foi roubada e foi recuperada graças à empresa e ao rastreio — os que roubaram estão presos."},
+ {n:"Antônio Alves Pereira",d:"há 3 meses",t:"A melhor empresa de rastreamento, sem dúvida. Nota 10. Pós-venda, suporte, tudo nota 10."},
+ {n:"Luiz Filho",d:"há 1 mês",t:"Vocês são mais que uma empresa: colocaram a segurança e a confiança de muitas pessoas novamente. Parabéns, Techsat Rastreamento, por fazer parte da nossa vida."},
+ {n:"Daniel Dias",d:"há 1 ano",t:"Muito bom. Acompanho minha moto em tempo real, onde quer que ela esteja. Nunca tive problemas. Recomendo muito."},
+ {n:"Marcio Brito",d:"há 1 ano",t:"A melhor e mais completa empresa de rastreamento de Imperatriz e do Maranhão. Recomendo bastante."},
+ {n:"Wallisom Israel",d:"há 2 meses",t:"Excelente empresa de rastreamento. Atendimento rápido, educado e eficaz. Vai fazer um ano que estou com ele."},
+ {n:"Jozileia",d:"há 1 mês",t:"Super indico o rastreamento Techsat. Responsabilidade, pontualidade, ótimo atendimento e planos excelentes!"},
+ {n:"Raimundo Guilhon",d:"há 5 meses",t:"Melhor empresa de rastreamento da cidade! Recomendo demais."},
+ {n:"Pedro Victor",d:"há 1 ano",t:"Empresa muito top. Ótimo suporte, aplicativo fácil de entender e qualidade total."},
+ {n:"Kelliany Lima",d:"há 8 meses",t:"Atendimento excelente! Acompanho minha moto em tempo real."},
+ {n:"Gishelia Pereira",d:"há 1 ano",t:"Andar com segurança, sem correr o risco de ficar sem o meu meio de transporte, não tem preço."}
+];
+const AVC=["#C5221F","#1A73E8","#188038","#E37400","#9334E6","#00897B","#D81B60","#3949AB","#00838F","#6D4C41","#5E35B1","#C62828"];
+const GLOGO='<svg class="gc-g" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.5 0 6 1.5 7.4 2.8l5.4-5.3C33.6 3.8 29.3 2 24 2 15.6 2 8.4 6.8 5 13.8l6.3 4.9C12.9 13.3 17.9 9.5 24 9.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.8-1.9 14.4-5.3l-6.9-5.3c-1.9 1.3-4.4 2.2-7.5 2.2-6 0-11-4-12.8-9.5l-6.4 4.9C8.3 41 15.6 46 24 46z"/><path fill="#FBBC05" d="M11.2 28.1c-.5-1.3-.7-2.7-.7-4.1s.3-2.8.7-4.1l-6.3-4.9C3.5 18 3 20.9 3 24s.5 6 1.9 9z"/><path fill="#EA4335" d="M24 10.3c3.4 0 5.6 1.5 6.9 2.7l5.1-5C33.6 5.1 29.3 3.2 24 3.2 15.6 3.2 8.3 8.2 4.9 15.3l6.3 4.9C12.9 14.3 17.9 10.3 24 10.3z"/></svg>';
+const VER='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none"><circle cx="12" cy="12" r="10" fill="#4285F4"/><path d="M8 12.2l2.6 2.6L16 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function card(r,i){
+ const ini=(r.n.trim()[0]||"C").toUpperCase();
+ const col=AVC[i%AVC.length];
+ const photo=r.photo?('<img class="gc-photo" src="'+r.photo+'" alt="Veículo recuperado pela equipe TechSat" loading="lazy">'):'';
+ return '<figure class="gcard"><div class="gc-top"><div class="gc-av" style="background:'+col+'">'+ini+'</div><div class="gc-id"><div class="gc-name">'+r.n+'</div><div class="gc-date">'+r.d+'</div></div>'+GLOGO+'</div><div class="gc-stars"><span class="st">★★★★★</span>'+VER+'</div><div class="gc-txt">'+r.t+'</div>'+photo+'</figure>';
+}
+const track=document.getElementById('gtrack');
+if(track){ const html=GREVS.map(card).join(''); track.innerHTML=html+html; track.style.animationDuration=(GREVS.length*6)+'s'; }
+}
+</script>
 
 <section class="band final">
   <div class="wrap fin">
