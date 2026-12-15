@@ -310,7 +310,8 @@ header .btn.fat{margin-left:0}
 #app{position:relative;overflow:hidden;padding-block:clamp(56px,7vw,96px);background:radial-gradient(ellipse 55% 75% at 34% 50%,rgb(248 184 58/.13),transparent 70%),linear-gradient(rgb(248 184 58/.045) 1px,transparent 1px) 0 0/38px 38px,linear-gradient(90deg,rgb(248 184 58/.045) 1px,transparent 1px) 0 0/38px 38px,#060708;border-block:1px solid var(--line)}
 #app .appg{position:relative;display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,3.5vw,48px);align-items:center;max-width:1100px}
 #app .phones{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(6px,1.2vw,16px);perspective:1400px;animation:tsSway 6s ease-in-out infinite;transform-origin:50% 70%}
-#app .phones:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,rgb(248 184 58/.14) 0 1px,transparent 1px 34px);-webkit-mask:radial-gradient(circle,#000 18%,transparent 66%);mask:radial-gradient(circle,#000 18%,transparent 66%);pointer-events:none;animation:tsRings 6s ease-in-out infinite}
+#app .appg>*{position:relative;z-index:1}
+#app .appg:before{content:"";position:absolute;left:29%;top:50%;width:min(900px,95vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,rgb(248 184 58/.13) 0 1px,transparent 1px 36px);-webkit-mask:radial-gradient(circle,#000 15%,transparent 68%);mask:radial-gradient(circle,#000 15%,transparent 68%);pointer-events:none;animation:tsRings 6s ease-in-out infinite}
 #app .ph{position:relative;width:clamp(118px,14vw,190px);aspect-ratio:390/848;border-radius:clamp(22px,2.7vw,34px);padding:clamp(4px,.5vw,7px);background:linear-gradient(135deg,#f1f3f6 0%,#9aa1aa 18%,#e9ecef 36%,#6d737c 55%,#d8dce1 75%,#8a9098 100%);box-shadow:inset 0 0 0 1.5px #1b1d21,0 22px 44px rgb(0 0 0/.65);filter:drop-shadow(0 0 14px rgb(248 184 58/.55)) drop-shadow(0 0 30px rgb(248 184 58/.3));animation:tsGlow 3.4s ease-in-out infinite}
 #app .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:clamp(18px,2.2vw,28px);border:clamp(2px,.25vw,3px) solid #050505;background:#000}
 #app .ph:before{content:"";position:absolute;top:clamp(10px,1.2vw,15px);left:50%;transform:translateX(-50%);width:30%;height:clamp(9px,1vw,13px);border-radius:99px;background:#000;z-index:1}
@@ -342,7 +343,7 @@ header .btn.fat{margin-left:0}
 @keyframes tsLogo{0%,100%{filter:drop-shadow(0 0 8px rgb(248 184 58/.28)) drop-shadow(0 0 18px rgb(248 184 58/.12))}50%{filter:drop-shadow(0 0 14px rgb(248 184 58/.55)) drop-shadow(0 0 30px rgb(248 184 58/.25))}}
 @keyframes tsShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 @media (max-width:860px){#app .appg{grid-template-columns:1fr}#app .ph{width:27vw}#app .ph.mid{width:31vw}}
-@media (prefers-reduced-motion:reduce){#app .phones,#app .phones:before,#app .ph,#app .alogo,#app h2 em{animation:none}}
+@media (prefers-reduced-motion:reduce){#app .phones,#app .appg:before,#app .ph,#app .alogo,#app h2 em{animation:none}}
 </style>
 <section class="band" id="app">
   <div class="wrap appg">
